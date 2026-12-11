@@ -23,6 +23,15 @@ The skill now sends the cold reader the brief's full text on every agent except 
 | Gemini CLI | 0.73.0 | local checkout, isolated `GEMINI_CLI_HOME` | `extensions validate .`, `extensions install`, `extensions list` | validated and installed; the list shows the agent skill `copywriting` |
 | Gemini CLI | 0.73.0 | Gemini CLI's own `loadAgentsFromDirectory`, run on `agents/` | load the cold reader | 0.1.1 was rejected: `tools` must be a list, and `omitClaudeMd` is an unknown key. 0.2.0 loads as `cold-reader` with `tools: ["read_file"]` |
 
+From GitHub at commit `6e11d03`, each agent in an isolated home:
+
+| Agent | Version | Check | Outcome |
+| --- | --- | --- | --- |
+| Claude Code | 2.1.337 | `claude plugin marketplace add ossianravn/agent-copywriting`, `claude plugin install agent-copywriting@agent-copywriting`, `plugin details` | 0.2.0 with the skill `copywriting` and the agent `cold-reader` |
+| Codex CLI | 0.163.0 | `codex plugin marketplace add ossianravn/agent-copywriting`, `codex plugin add agent-copywriting@agent-copywriting`, `codex debug prompt-input` | 0.2.0 in the plugin cache; the model sees `agent-copywriting:copywriting` |
+| Antigravity CLI | 1.5.27 | `agy plugin install https://github.com/ossianravn/agent-copywriting`, `agy plugin list` | 0.2.0 with 1 skill and 1 agent |
+| Gemini CLI | 0.73.0 | `gemini extensions install https://github.com/ossianravn/agent-copywriting`, `extensions list`, Gemini CLI's agent loader on the installed `agents/` | 0.2.0 from the Git source with the skill `copywriting`; `cold-reader` loads. Without `--consent` the install waits for confirmation, so a script must pass that flag |
+
 Read in Gemini CLI 0.73.0's source and docs, not observed in a session: every skill becomes a `/name` command, extension agents load from `agents/`, and subagents are on unless `experimental.enableAgents` is false. Antigravity's subagent docs say a misspelled tool name may make a subagent hang, which is why the Antigravity and Gemini CLI agent names `read_file` and nothing from Claude Code.
 
 Not checked for 0.2.0: a live Gemini CLI session (this machine has no Gemini sign-in), the Antigravity app, a full writing request in Antigravity, the evals on any agent but Claude Code, and macOS or Linux.

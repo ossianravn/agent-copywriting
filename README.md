@@ -302,7 +302,7 @@ Yes. [Task OS](https://github.com/ossianravn/task-os-agent-plugin), a project as
 | Claude Code | 2.1.325 and 2.1.337 | Installed from GitHub; the test cases above; the skill and the `cold-reader` agent load from the plugin |
 | Codex CLI | 0.163.0 | Installed from GitHub; the skill loads on a request for copy, and the cold read runs in a new subagent |
 | Antigravity (`agy`) | 1.5.27 | Installed from GitHub with the skill and the `cold-reader` agent; a request for a cold read loads the skill, which runs that agent and returns its report |
-| Gemini CLI | 0.73.0 | Installed with the skill; the `cold-reader` agent passes Gemini CLI's own agent check. No live session has run yet |
+| Gemini CLI | 0.73.0 | Installed from GitHub with the skill; the `cold-reader` agent passes Gemini CLI's own agent check. No live session has run yet |
 
 [COMPATIBILITY.md](COMPATIBILITY.md) records each check with its date and source.
 
