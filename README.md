@@ -1,16 +1,31 @@
-# Agent Copywriting
+<h1 align="center">Agent Copywriting</h1>
 
-A plugin for Claude Code and Codex that makes your agent write for the person who will read the text.
+<p align="center">
+  <b>Your coding agent writes for the person who will read the text.</b><br>
+  Emails, articles, announcements, slides, landing pages and interface text, in any language. Each longer draft is read cold by a second agent before you get it.
+</p>
+
+<p align="center">
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.2.0-1f5f8b" alt="Version 0.2.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#test-results-25-of-30-quality-criteria-met-with-the-plugin-18-without"><img src="https://img.shields.io/badge/test%20criteria%20met-25%2F30%20with%20the%20plugin%2C%2018%2F30%20without-2e7d32" alt="Test criteria met: 25 of 30 with the plugin, 18 of 30 without"></a>
+</p>
+
+<p align="center">
+  <a href="#example">Example</a> · <a href="#install">Install</a> · <a href="#use">Use</a> · <a href="#how-it-works">How it works</a> · <a href="#test-results-25-of-30-quality-criteria-met-with-the-plugin-18-without">Test results</a> · <a href="#questions-you-might-have">Questions</a>
+</p>
+
+---
 
 An agent that writes an email, an article or a button label knows your whole conversation. The reader knows none of it. They have one page, and they stop reading when it stops helping them. This plugin gives the agent a method for that situation: it works out who the reader is, writes what they need in plain words, cuts the rest, and has the draft read by a second agent that has seen nothing but the draft.
 
 It works in any language, and for articles, documentation, emails, chat messages, announcements, slides, landing pages and the text inside a product. Commit messages, code comments and the agent's replies to you are outside its scope.
 
+In seven test cases, replies written with the plugin met 25 of 30 quality criteria, and replies written without it met 18. The plugin is instructions and an agent definition only: no scripts, no servers, no account. It runs on your agent's own model and usage.
+
 ## Example
 
 The request was a LinkedIn post, written from a few lines of notes about an agency that stopped pitching for free. Both versions below were written from the same notes.
 
-### The post without the plugin
+### The LinkedIn post written without the plugin
 
 It holds its result back, announces what is coming, and closes with a moral, a question to the audience and hashtags:
 
@@ -30,7 +45,7 @@ It holds its result back, announces what is coming, and closes with a moral, a q
 >
 > #agencylife #webdesign #smallbusiness
 
-### The same post with the plugin
+### The same LinkedIn post written with the plugin
 
 The first two sentences give the change and its result, and each paragraph after them adds facts:
 
@@ -43,6 +58,11 @@ The first two sentences give the change and its result, and each paragraph after
 > […]
 
 ## Install
+
+### What you need
+
+- One of these agents: Claude Code, the Codex CLI, Antigravity (the app or its `agy` command) or Gemini CLI. [Compatibility](#compatibility) lists the versions it was tested with.
+- Nothing else. The plugin adds no programs to your machine and calls no service of its own.
 
 ### Claude Code
 
@@ -58,7 +78,19 @@ Then submit:
 /plugin install agent-copywriting@agent-copywriting
 ```
 
-The plugin is installed for your user account and is active in every session you start afterwards.
+The plugin is installed for your user account. Start a new session, or run `/reload-plugins` in the current one. Typing `/agent-copywriting:` now offers `copywriting`.
+
+To install from a terminal instead, run:
+
+```sh
+claude plugin marketplace add ossianravn/agent-copywriting
+```
+
+```sh
+claude plugin install agent-copywriting@agent-copywriting
+```
+
+`claude plugin details agent-copywriting@agent-copywriting` then lists the skill `copywriting` and the agent `cold-reader`.
 
 ### Codex
 
@@ -74,7 +106,29 @@ Then run:
 codex plugin add agent-copywriting@agent-copywriting
 ```
 
-Tested with Codex CLI 0.163.0 on 18 November 2026: the plugin installs with these two commands and works as described on this page.
+Start a new Codex session. `/skills` now lists `agent-copywriting:copywriting`.
+
+### Antigravity
+
+In a terminal, run:
+
+```sh
+agy plugin install https://github.com/ossianravn/agent-copywriting
+```
+
+It installs into `~/.gemini/config/plugins/agent-copywriting`, the plugins folder that the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `agent-copywriting` with 1 skill and 1 agent.
+
+### Gemini CLI
+
+In a terminal, run:
+
+```sh
+gemini extensions install https://github.com/ossianravn/agent-copywriting
+```
+
+Answer yes when it asks you to confirm the installation, then start a new session. `gemini extensions list` now shows `agent-copywriting` with the agent skill `copywriting`.
+
+Gemini CLI installs the plugin and accepts its cold reader, but no live Gemini CLI session has used it yet. [Compatibility](#compatibility) lists what was checked.
 
 ## Use
 
@@ -84,7 +138,14 @@ Ask for the text and say who it is for:
 Write the email that tells our customers about automatic invoicing. They are small trades businesses.
 ```
 
-The agent loads the plugin's instructions when you ask it to write, edit, shorten or review a text for a reader. You can also call them by name: `/agent-copywriting:copywriting` in Claude Code, `$copywriting` in Codex.
+The agent loads the plugin's instructions when you ask it to write, edit, shorten or review a text for a reader. You can also call them by name:
+
+| Agent | Command |
+| --- | --- |
+| Claude Code | `/agent-copywriting:copywriting` |
+| Codex | Type `$` and choose `agent-copywriting:copywriting` |
+| Antigravity | `/copywriting` |
+| Gemini CLI | `/copywriting` |
 
 You get the text, ready to use, and a short note under it. This is part of the note from a test run, for an office-move announcement written from the organiser's notes:
 
@@ -111,11 +172,11 @@ The plugin contains one skill: a set of instructions that the agent loads when y
 4. **Write plain statements.** The agent says what is the case, with the actual number or name, and uses only facts it has. Where the text cannot work without a missing fact, it writes `[NEED: …]` for you to fill in. Headings, tables and figures are written to make sense alone, for the reader who scrolls before reading.
 5. **Cut.** A sentence stays only if the reader would miss it. The agent then checks the draft for ten habits that cost a reader effort, listed below.
 6. **Get a cold read.** A second agent reads the draft as the reader would. The next section describes it.
-7. **Hand over.** You get the text and the note described under Use.
+7. **Hand over.** You get the text and the note described under [Use](#use).
 
 ### A second agent reads the draft with no context
 
-A writer cannot forget what it knows, so it cannot tell whether its own draft stands alone. The skill therefore sends the draft to a cold reader. This is a new agent that receives two things: the draft, and one line saying who the reader is and where they meet the text.
+A writer cannot forget what it knows, so it cannot tell whether its own draft stands alone. The skill therefore sends the draft to a cold reader. This is a new agent that receives three things: the draft, one line saying who the reader is and where they meet the text, and a short brief on how to read and what to report.
 
 ```mermaid
 flowchart TD
@@ -137,11 +198,18 @@ The cold reader first scans the text as someone scrolling the page would, then r
 
 The writing agent compares this report with the point it set in step 1. When the cold reader took away something else, the agent restructures the text. The writing agent also rewrites the places where the cold reader stumbled, cuts what the cold reader skipped, and passes the questions it cannot answer on to you.
 
-In Claude Code, the cold reader is an agent that comes with the plugin. It starts without your project instructions (`CLAUDE.md`), its only tool is reading files, and its instructions limit it to the draft. Codex plugins cannot include agents, so in Codex the skill starts an ordinary subagent and gives it the same instructions. That subagent starts without your conversation, but it does receive your `AGENTS.md`.
+On every agent, the cold reader gets the draft, the line about its reader and the brief on how to read, and none of your conversation. Which agent does the reading differs:
 
-The agent asks for a cold read when the text is longer than a short message, or when a misreading would be costly. To skip it for one request, say so. To get one for a short text, ask for it.
+| Agent | The cold reader | What the cold reader can do and see |
+| --- | --- | --- |
+| Claude Code | The `cold-reader` agent that comes with the plugin | Only read files. It starts without your `CLAUDE.md` |
+| Antigravity | The `cold-reader` subagent that comes with the plugin | Only read files |
+| Gemini CLI | The `cold-reader` subagent that comes with the plugin | Only read files |
+| Codex | An ordinary subagent that the skill starts, because Codex plugins cannot include agents | Use the same tools as your main agent, and read your `AGENTS.md` |
 
-A cold read is one extra short agent session. In the test runs below, a request took 40 to 100 seconds and cost 0.16 to 0.38 USD with the plugin. Without it, the same requests took 20 to 50 seconds and cost 0.10 to 0.18 USD.
+The agent runs a cold read by itself when the text is longer than a short message, or when a misreading would be costly. To skip it for one request, say so. To get one for a short text, ask for it.
+
+A cold read is one extra short agent session. In the Claude Code test runs below, a request took 40 to 100 seconds and cost 0.16 to 0.38 USD with the plugin. Without it, the same requests took 20 to 50 seconds and cost 0.10 to 0.18 USD.
 
 ### The instructions describe what a sentence does, so they apply in any language
 
@@ -164,7 +232,7 @@ For each habit the skill also gives the repair, and the case where the habit is 
 
 ## Test results: 25 of 30 quality criteria met with the plugin, 18 without
 
-Eight test cases come with the plugin. Each gives the agent a realistic request, and a model judges the reply against three to five criteria in plain language, such as "a customer who has seen nothing but this email can understand every reference in it". The table is from the latest full run of the first seven cases, on 18 November 2026 with Claude Code 2.1.325.
+Eight test cases come with the plugin. Each gives the agent a realistic request, and a model judges the reply against three to five criteria in plain language, such as "a customer who has seen nothing but this email can understand every reference in it". The table is from the latest run of the first seven cases, on 18 November 2026 with Claude Code 2.1.325.
 
 | Test case | Criteria met with the plugin | Criteria met without it |
 | --- | --- | --- |
@@ -189,14 +257,78 @@ claude plugin eval . --runs 1 --judge-model sonnet --no-publish
 
 This starts 16 agent sessions on your own account: each case once with the plugin and once without. `--judge-model` sets the model that judges the replies, and `--no-publish` keeps the report on your machine, in `evals/results/`. The run of seven cases above cost about 2.70 USD.
 
+## Questions you might have
+
+<details>
+<summary><b>Will it change how my agent talks to me?</b></summary>
+
+No. The skill loads only when you ask for a text that someone else will read. The agent's replies to you, commit messages and code comments stay as they were.
+</details>
+
+<details>
+<summary><b>Which languages does it work in?</b></summary>
+
+Any language the model writes well. The instructions describe what a sentence does to the reader, so they carry over without a word list per language. The test cases include interface text in Danish and a chat announcement in German.
+</details>
+
+<details>
+<summary><b>Will it make up facts to fill a gap?</b></summary>
+
+The skill tells the agent to use only the facts it has. Where a text cannot work without one, such as the price on a pricing page, the agent asks you or writes `[NEED: …]` in its place, and its note lists what you should check. In the landing-page test case, which has no price and no customer quote, the reply with the plugin invented neither.
+</details>
+
+<details>
+<summary><b>Can it edit a text I already have?</b></summary>
+
+Yes. Ask it to edit, shorten or review the text and say who reads it. It keeps your claims, your degree of certainty and your voice, removes what the reader can do without, and tells you in its note where the substance itself looks wrong. Ask for a review only, and you get the cold reader's report with the changes it would make.
+</details>
+
+<details>
+<summary><b>Does my text leave my machine?</b></summary>
+
+Only the way everything else in your agent session does. The plugin runs inside your agent, on your agent's model and account, and has no server or network calls of its own.
+</details>
+
+<details>
+<summary><b>Does it work with Task OS?</b></summary>
+
+Yes. [Task OS](https://github.com/ossianravn/task-os-agent-plugin), a project assistant for the same four agents, uses this plugin for every draft that goes out to people when both are installed.
+</details>
+
+## Compatibility
+
+| Agent | Version tested | What was checked |
+| --- | --- | --- |
+| Claude Code | 2.1.325 and 2.1.337 | Installed from GitHub; the test cases above; the skill and the `cold-reader` agent load from the plugin |
+| Codex CLI | 0.163.0 | Installed from GitHub; the skill loads on a request for copy, and the cold read runs in a new subagent |
+| Antigravity (`agy`) | 1.5.27 | Installed from GitHub with the skill and the `cold-reader` agent; a request for a cold read loads the skill, which runs that agent and returns its report |
+| Gemini CLI | 0.73.0 | Installed with the skill; the `cold-reader` agent passes Gemini CLI's own agent check. No live session has run yet |
+
+[COMPATIBILITY.md](COMPATIBILITY.md) records each check with its date and source.
+
+## Update and remove
+
+- **Claude Code:** update with `claude plugin marketplace update agent-copywriting`, then `claude plugin update agent-copywriting@agent-copywriting`. Remove with `claude plugin uninstall agent-copywriting@agent-copywriting`.
+- **Codex:** update with `codex plugin marketplace upgrade agent-copywriting`, which also updates the installed plugin. Remove with `codex plugin remove agent-copywriting@agent-copywriting`.
+- **Antigravity:** update by running the [install command](#antigravity) again, which replaces the installed copy. Remove with `agy plugin uninstall agent-copywriting`.
+- **Gemini CLI:** update with `gemini extensions update agent-copywriting`. Remove with `gemini extensions uninstall agent-copywriting`.
+
 ## What is in the repository
 
 | Path in the repository | What it holds |
 | --- | --- |
 | `skills/copywriting/SKILL.md` | The seven steps |
-| `skills/copywriting/references/` | The reference files for each format, the ten habits and the instructions for the cold reader |
-| `agents/cold-reader.md` | The cold reader for Claude Code |
+| `skills/copywriting/references/` | The reference files for each format, the ten habits and the brief for the cold reader |
+| `hosts/claude-code/agents/cold-reader.md` | The cold reader for Claude Code |
+| `agents/cold-reader.md` | The cold reader for Antigravity and Gemini CLI |
 | `evals/` | The eight test cases and their criteria |
+| `plugin.json`, `.claude-plugin/`, `.agents/plugins/`, `gemini-extension.json` | The manifests and marketplace files for each agent |
+
+### For contributors
+
+- Three manifests carry the version: `plugin.json` (Codex and Antigravity), `.claude-plugin/plugin.json` (Claude Code) and `gemini-extension.json` (Gemini CLI). Change all three together.
+- The cold reader exists twice because the agents read different formats. Claude Code needs `tools: Read` and `omitClaudeMd`, and reads only the file its manifest names. Antigravity and Gemini CLI read `agents/`, and Gemini CLI rejects a file with keys it does not know. Keep the instructions in both files the same.
+- Check the packaging with `claude plugin validate .`, `agy plugin validate . --strict` and `gemini extensions validate .`.
 
 ## Background: Strunk's rule for concise writing
 

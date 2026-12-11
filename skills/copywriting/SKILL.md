@@ -76,8 +76,8 @@ Stop where the next cut would cost the reader something. Keep the articles, conn
 
 You know too much to read your own draft as the reader will, so have it read by someone who knows nothing. Do this for any text the reader will meet without you there to explain it, when it is longer than a short message or when a misreading would be costly. For anything smaller, reread it once yourself as the reader and go to step 7.
 
-1. Start one subagent that has none of this conversation. In Claude Code, name the `agent-copywriting:cold-reader` agent; a fork of yourself carries your context and cannot do this job. On other hosts, spawn one new subagent and tell it to work only from what you send.
-2. Send it three things and nothing else: the brief in [references/cold-read.md](references/cold-read.md) (its full path, or its full text), the who-and-where line from step 1, and the draft. Keep the point, the request and your reasoning to yourself, so that its report shows what the page alone conveys.
+1. Start one subagent that has none of this conversation. In Claude Code, name the `agent-copywriting:cold-reader` agent; a fork of yourself carries your context and cannot do this job. In Antigravity and Gemini CLI, use the `cold-reader` subagent that comes with this plugin. On other hosts, spawn one new subagent and tell it to work only from what you send.
+2. Send it three things and nothing else: the brief in [references/cold-read.md](references/cold-read.md), the who-and-where line from step 1, and the draft. In Claude Code, the brief's full path is enough. Elsewhere, send its full text, because a subagent there may not be allowed to open files in the plugin's folder. Keep the point, the request and your reasoning to yourself, so that its report shows what the page alone conveys.
 3. Compare its report with step 1 and change the text:
    - Its takeaway differs from your point: the point is missing, late or unclear. Restructure.
    - It stumbled somewhere: rewrite that place so the page answers the question it had.

@@ -1,7 +1,9 @@
 {
   "name": "agent-copywriting",
-  "version": "0.1.1",
+  "displayName": "Agent Copywriting",
+  "version": "0.2.0",
   "author": { "name": "ossianravn", "url": "https://github.com/ossianravn" },
   "description": "Write copy for the reader: plain, concise text in any language, checked by a cold reader who has only the page.",
-  "repository": "https://github.com/ossianravn/agent-copywriting"
+  "repository": "https://github.com/ossianravn/agent-copywriting",
+  "agents": ["./hosts/claude-code/agents/cold-reader.md"]
 }
