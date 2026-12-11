@@ -28,7 +28,17 @@ The same thing happens inside a text. A table whose cells say "5 of 5" depends o
 
 Put on the page what the reader needs, in the place where they meet it, and move the rest to your note to the user.
 
-## 4. Telling the reader how to react
+## 4. Referring to what was never introduced
+
+A noun is used as if the reader already knows which thing it means: "the run", "the check", "the evidence", "this score". English marks this with *the* or *this*; Danish and the Scandinavian languages with an ending on the noun ("kørslen", "beviset"); German with *der*, *die*, *das*. Whatever the form, it tells the reader they have met the thing before. When they have not, they hold each one open, guess what it stands for and read on hoping the text will explain. By the third such word in a sentence they have lost it.
+
+It happens most with the nouns of the writer's own model of the work: the parts of a pipeline, a process, a data model or a project. They feel like ordinary words because the writer has been using them all along, so this habit survives a check for names and abbreviations.
+
+Test every definite reference. Has the reader met this thing earlier on the page, or is it part of their own world, such as their account, their invoice or the button in front of them? If neither, introduce it once in words the reader knows before referring back to it, or call it what the reader already calls it. A label the reader will meet later in the product, such as a column in their report, can keep its name, explained in the sentence where it first appears. Often the reader needs less of the model than the writer holds: say what happens to them and what they see, and leave the machinery out.
+
+Proper use: the thing is unique in the reader's situation ("the Save button", "the invoice we sent you on 3 May"), or the page has introduced it.
+
+## 5. Telling the reader how to react
 
 An opener rates what follows ("Interestingly,", "Importantly,"). An adverb vouches for sincerity or strength ("genuinely", "incredibly"). A sentence claims significance, or a trailing clause interprets a fact for the reader ("…, underlining its commitment to quality").
 
@@ -36,7 +46,7 @@ Give the fact that would cause the reaction, and let the reader have it.
 
 Proper use: a judgement with its criterion stated ("the fastest of the four we tested").
 
-## 5. Saying it more than once
+## 6. Saying it more than once
 
 A short text previews its content, delivers it and sums it up. A reply restates the question before answering. Two neighbouring sentences carry one idea in different words. A final paragraph repeats the body.
 
@@ -44,13 +54,13 @@ Say it once, in the place where the reader needs it.
 
 Proper use: the summary at the top of a long document that people navigate.
 
-## 6. Filling a pattern
+## 7. Filling a pattern
 
 Items come in threes when the material holds two or four. Every paragraph has the same length and shape. Every bullet opens with a bold label. A text short enough to read straight through gets headings.
 
 Let the content set the count and the shape. This habit tends to grow when the others are removed, so check for it last.
 
-## 7. Covering everything
+## 8. Covering everything
 
 The text lists every consideration without ranking them, supplies background this reader has, attaches a caveat to each claim, or lays out all sides when the reader asked what to do.
 
@@ -58,19 +68,19 @@ Choose. Say what matters most and what follows from it. Keep the caveat that wou
 
 Proper use: the reader asked for an inventory.
 
-## 8. Abstract where a specific exists
+## 9. Abstract where a specific exists
 
 Abstract nouns do the work of people and actions ("the implementation of the solution"). Authorities go unnamed ("experts say"). An example would fit any subject. A formal word stands where a common one would do.
 
 Name who did what, name the source, and use the example from this case. When you lack the specific, mark the gap as `[NEED: …]` for the user.
 
-## 9. Miscalibrated certainty
+## 10. Miscalibrated certainty
 
 Qualifiers pile up around a claim, or the claim is stated more firmly and more widely than its source allows ("some users" becomes "users").
 
 State once how sure the claim is, with the reason.
 
-## 10. Compressing past clarity
+## 11. Compressing past clarity
 
 Articles and connecting words are dropped, arrows and symbols replace sentences, abbreviations go undefined, nouns stack up.
 
@@ -89,6 +99,12 @@ After: "From 1 May, customers confirm their order with one click on the summary 
 
 Before: "Importantly, the migration was completed successfully, highlighting the team's dedication."
 After: "The migration finished on Sunday with no downtime."
+
+Before, on the results page of a website checker: "Pass: the evidence satisfies the rule, and the finding cites it."
+After: "Pass: the page meets this requirement. Under each result you see the part of the page we checked."
+
+Before: "Når kørslen er færdig, vises fundene under hvert tjek."
+After: "Vi gennemgår dit website på 40 punkter. Bagefter ser du for hvert punkt, om det er i orden."
 
 Each rewrite needed a fact the first version lacked. When you lack it, ask the user.
 

@@ -36,6 +36,7 @@ Check these in particular:
 
 - **Names and abbreviations** that first appeared in this conversation or inside the user's team. Write out what they stand for, or describe the thing.
 - **Pointers** such as "the new version", "this approach", "as discussed". Put what they point to on the page.
+- **Things spoken of as known.** "The run", "the check", "the evidence": a definite form tells the reader they have met the thing before. Each one must refer to something the page has already introduced or something in the reader's own world. The nouns of your own model of the work (its steps, parts and outputs) slip through most easily, because you have been using them all along.
 - **Comparisons with a state the reader never saw**: "simplified", "updated", "now faster". Describe how things are.
 - **Who "we" and "you" are**, and dates given as "yesterday" or "next week".
 - **The story of how the work or the text came about.** Include it only when the reader needs it for the point.

@@ -1,7 +1,7 @@
 {
   "name": "agent-copywriting",
   "displayName": "Agent Copywriting",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": { "name": "ossianravn", "url": "https://github.com/ossianravn" },
   "description": "Write copy for the reader: plain, concise text in any language, checked by a cold reader who has only the page.",
   "repository": "https://github.com/ossianravn/agent-copywriting",

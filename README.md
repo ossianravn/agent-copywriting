@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.2.0-1f5f8b" alt="Version 0.2.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#test-results-25-of-30-quality-criteria-met-with-the-plugin-18-without"><img src="https://img.shields.io/badge/test%20criteria%20met-25%2F30%20with%20the%20plugin%2C%2018%2F30%20without-2e7d32" alt="Test criteria met: 25 of 30 with the plugin, 18 of 30 without"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.2.1-1f5f8b" alt="Version 0.2.1"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#test-results-25-of-30-quality-criteria-met-with-the-plugin-18-without"><img src="https://img.shields.io/badge/test%20criteria%20met-25%2F30%20with%20the%20plugin%2C%2018%2F30%20without-2e7d32" alt="Test criteria met: 25 of 30 with the plugin, 18 of 30 without"></a>
 </p>
 
 <p align="center">
@@ -170,7 +170,7 @@ The plugin contains one skill: a set of instructions that the agent loads when y
 2. **Separate its own context from the reader's.** The agent treats everything from your conversation as invisible to the reader: working names, earlier drafts, decisions, the request itself. Each thing the text mentions is explained on the page or left out.
 3. **Choose the content and its order.** The point goes first. After it comes what this reader needs in order to understand it, trust it and act on it. For articles, emails, slides, landing pages and product text, the agent first reads a reference file with the conventions of that format.
 4. **Write plain statements.** The agent says what is the case, with the actual number or name, and uses only facts it has. Where the text cannot work without a missing fact, it writes `[NEED: …]` for you to fill in. Headings, tables and figures are written to make sense alone, for the reader who scrolls before reading.
-5. **Cut.** A sentence stays only if the reader would miss it. The agent then checks the draft for ten habits that cost a reader effort, listed below.
+5. **Cut.** A sentence stays only if the reader would miss it. The agent then checks the draft for eleven habits that cost a reader effort, listed below.
 6. **Get a cold read.** A second agent reads the draft as the reader would. The next section describes it.
 7. **Hand over.** You get the text and the note described under [Use](#use).
 
@@ -213,13 +213,14 @@ A cold read is one extra short agent session. In the Claude Code test runs below
 
 ### The instructions describe what a sentence does, so they apply in any language
 
-Many writing prompts list words and phrases to avoid. A list like that covers one language, and a model that is told to avoid one stock phrase tends to reach for the next. This skill contains no word list. It describes ten habits by their effect on the reader:
+Many writing prompts list words and phrases to avoid. A list like that covers one language, and a model that is told to avoid one stock phrase tends to reach for the next. This skill contains no word list. It describes eleven habits by their effect on the reader:
 
 | Habit the agent checks for | What a text with this habit does |
 | --- | --- |
 | Performing | A sentence is written for effect: a maxim that closes a paragraph, a question the writer answers at once |
 | Starting from what something is not | The text denies an idea the reader never had, then corrects it |
 | Leaked context | The text leans on something only the writer has seen |
+| Referring to what was never introduced | The text speaks of "the run", "the check", "the evidence" as if the reader had met them, when they come from the writer's own model of the work |
 | Telling the reader how to react | The text rates its own content: "Interestingly", "a significant step" |
 | Saying it more than once | A short text previews its content, delivers it and sums it up |
 | Filling a pattern | Items come in threes, every paragraph has the same shape, every bullet opens with a bold label |
@@ -232,7 +233,7 @@ For each habit the skill also gives the repair, and the case where the habit is 
 
 ## Test results: 25 of 30 quality criteria met with the plugin, 18 without
 
-Eight test cases come with the plugin. Each gives the agent a realistic request, and a model judges the reply against three to five criteria in plain language, such as "a customer who has seen nothing but this email can understand every reference in it". The table is from the latest run of the first seven cases, on 18 November 2026 with Claude Code 2.1.325.
+Nine test cases come with the plugin. Each gives the agent a realistic request, and a model judges the reply against three to five criteria in plain language, such as "a customer who has seen nothing but this email can understand every reference in it". The table is from the latest run of the first seven cases, on 18 November 2026 with Claude Code 2.1.325.
 
 | Test case | Criteria met with the plugin | Criteria met without it |
 | --- | --- | --- |
@@ -249,13 +250,15 @@ Each case ran once, so the figures show a direction and will vary between runs. 
 
 The eighth case was added later. It asks for a results section with a table and checks that the table can be read without the text around it. With the plugin the table passed in 2 of 2 runs, and without it in 0 of 2.
 
+The ninth case was added in version 0.2.1. It asks for a short block for a landing page that explains four kinds of result, from definitions written in the product's own vocabulary, such as "the evidence satisfies the rule, and the finding cites it". It checks that a visitor can tell what each thing in the block is. With the plugin the block passed in 2 of 3 runs, and without it in 0 of 3: those three repeated the definitions almost word for word. The plugin run that failed spoke of "the report" to a visitor who had not been told there is one.
+
 To run the cases yourself, use the eval runner that is part of Claude Code, from a clone of this repository:
 
 ```sh
 claude plugin eval . --runs 1 --judge-model sonnet --no-publish
 ```
 
-This starts 16 agent sessions on your own account: each case once with the plugin and once without. `--judge-model` sets the model that judges the replies, and `--no-publish` keeps the report on your machine, in `evals/results/`. The run of seven cases above cost about 2.70 USD.
+This starts 18 agent sessions on your own account: each case once with the plugin and once without. `--judge-model` sets the model that judges the replies, and `--no-publish` keeps the report on your machine, in `evals/results/`. The run of seven cases above cost about 2.70 USD.
 
 ## Questions you might have
 
@@ -318,10 +321,10 @@ Yes. [Task OS](https://github.com/ossianravn/task-os-agent-plugin), a project as
 | Path in the repository | What it holds |
 | --- | --- |
 | `skills/copywriting/SKILL.md` | The seven steps |
-| `skills/copywriting/references/` | The reference files for each format, the ten habits and the brief for the cold reader |
+| `skills/copywriting/references/` | The reference files for each format, the eleven habits and the brief for the cold reader |
 | `hosts/claude-code/agents/cold-reader.md` | The cold reader for Claude Code |
 | `agents/cold-reader.md` | The cold reader for Antigravity and Gemini CLI |
-| `evals/` | The eight test cases and their criteria |
+| `evals/` | The nine test cases and their criteria |
 | `plugin.json`, `.claude-plugin/`, `.agents/plugins/`, `gemini-extension.json` | The manifests and marketplace files for each agent |
 
 ### For contributors
