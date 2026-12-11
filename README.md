@@ -1,8 +1,8 @@
 <h1 align="center">Agent Copywriting</h1>
 
 <p align="center">
-  <b>Your coding agent writes for the person who will read the text.</b><br>
-  Emails, articles, announcements, slides, landing pages and interface text, in any language. Each longer draft is read cold by a second agent before you get it.
+  <b>Makes your coding agent's emails, docs and web pages get to the point and make sense to readers who never saw your conversation.</b><br>
+  A plugin for Claude Code, Codex, Antigravity and Gemini CLI.
 </p>
 
 <p align="center">
@@ -15,15 +15,19 @@
 
 ---
 
-An agent that writes an email, an article or a button label knows your whole conversation. The reader knows none of it. They have one page, and they stop reading when it stops helping them. This plugin gives the agent a method for that situation: it works out who the reader is, writes what they need in plain words, cuts the rest, and has the draft read by a second agent that has seen nothing but the draft.
+Ask a coding agent for an email to your customers, and it often writes as if they had followed your conversation: it uses your project's internal names and mentions "the new flow" as if they knew what that is. It also tends to hold the main news back and add lines written for effect. Your customers have only the email, and they stop reading when it stops being useful to them.
 
-It works in any language, and for articles, documentation, emails, chat messages, announcements, slides, landing pages and the text inside a product. Commit messages, code comments and the agent's replies to you are outside its scope.
+Once the plugin is installed, the agent uses it whenever you ask for a text that someone else will read: an email, an article, documentation, an announcement, slides, a landing page or the text inside an app, in any language the model writes well. Commit messages, code comments and the agent's replies to you stay as they are.
 
-In seven test cases, replies written with the plugin met 25 of 30 quality criteria, and replies written without it met 18. The plugin is instructions and an agent definition only: no scripts, no servers, no account. It runs on your agent's own model and usage.
+For each text, the agent first works out who will read it and what they already know. It explains or leaves out everything from your conversation that the reader hasn't seen, puts the point first, and cuts every sentence the reader would not miss. For anything longer than a short message, a second agent, which is given nothing but the draft, then reads it as the reader would and reports where it got lost. The writing agent fixes those places. You get the text ready to use, with a short note on what the agent assumed and what you should check.
+
+In seven test cases, Claude Code was given the same writing request with and without the plugin, and Claude Sonnet judged both texts against three to five criteria per case, such as "a customer who has seen nothing but this email can understand every reference in it". Of the 30 criteria in all, the texts written with the plugin met 25, and those written without it met 18. These tests have not been run in Codex, Antigravity or Gemini CLI; [Compatibility](#compatibility) lists what was checked there.
+
+The plugin is a set of instructions and one agent definition, with no scripts, servers or account, and it runs on your agent's own model and usage. In the tests, a request with the plugin took 40 to 100 seconds and cost 0.16 to 0.38 USD in model usage, against 20 to 50 seconds and 0.10 to 0.18 USD without it.
 
 ## Example
 
-The request was a LinkedIn post, written from a few lines of notes about an agency that stopped pitching for free. Both versions below were written from the same notes.
+In one of the test cases, Claude Code was asked for a LinkedIn post, written from a few lines of notes about a web agency that stopped doing free pitches.
 
 ### The LinkedIn post written without the plugin
 
