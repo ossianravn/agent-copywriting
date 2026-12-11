@@ -17,49 +17,50 @@
 
 Ask a coding agent for an email to your customers, and it often writes as if they had followed your conversation: it uses your project's internal names and mentions "the new flow" as if they knew what that is. It also tends to hold the main news back and add lines written for effect. Your customers have only the email, and they stop reading when it stops being useful to them.
 
-Once the plugin is installed, the agent uses it whenever you ask for a text that someone else will read: an email, an article, documentation, an announcement, slides, a landing page or the text inside an app, in any language the model writes well. Commit messages, code comments and the agent's replies to you stay as they are.
+Once the plugin is installed, the agent uses it whenever you ask for a text that someone else will read: an email, an article, documentation such as a README, an announcement, slides, a landing page or the text inside an app, in any language the model writes well. Commit messages, code comments and the agent's replies to you stay as they are.
 
 For each text, the agent first works out who will read it and what they already know. It explains or leaves out everything from your conversation that the reader hasn't seen, puts the point first, and cuts every sentence the reader would not miss. For anything longer than a short message, a second agent, which is given nothing but the draft, then reads it as the reader would and reports where it got lost. The writing agent fixes those places. You get the text ready to use, with a short note on what the agent assumed and what you should check.
 
-In seven test cases, Claude Code was given the same writing request with and without the plugin, and Claude Sonnet judged both texts against three to five criteria per case, such as "a customer who has seen nothing but this email can understand every reference in it". Of the 30 criteria in all, the texts written with the plugin met 25, and those written without it met 18. These tests have not been run in Codex, Antigravity or Gemini CLI; [Compatibility](#compatibility) lists what was checked there.
+In seven test cases, each run once, Claude Code was given the same writing request with and without the plugin. Claude Sonnet judged both texts against three to five criteria per case, written by the plugin's author, such as "a customer who has seen nothing but this email can understand every reference in it". Of the 30 criteria in all, the texts written with the plugin met 25, and those written without it met 18. These tests have not been run in Codex, Antigravity or Gemini CLI; [Compatibility](#compatibility) lists what was checked there.
 
 The plugin is a set of instructions and one agent definition, with no scripts, servers or account, and it runs on your agent's own model and usage. In the tests, a request with the plugin took 40 to 100 seconds and cost 0.16 to 0.38 USD in model usage, against 20 to 50 seconds and 0.10 to 0.18 USD without it.
 
 ## Example
 
-In one of the test cases, Claude Code was asked for a LinkedIn post, written from a few lines of notes about a web agency that stopped doing free pitches.
+In a test case added after those seven, Claude Code was asked for a short block on the landing page of Sitecheck, a made-up service that checks websites for accessibility. The block was to explain the four results a check can have. The request included the definitions Sitecheck's team uses internally, such as "pass: the evidence satisfies the rule, and the finding cites it", and said that a check covers up to 500 pages against 64 rules from WCAG 2.2 AA. The case ran three times with the plugin and three times without, and one block from each is quoted below.
 
-### The LinkedIn post written without the plugin
+### Without the plugin: the internal terms copied onto the page
 
-It holds its result back, announces what is coming, and closes with a moral, a question to the audience and hashtags:
+All three runs repeated the definitions almost word for word, so a visitor reads about "the evidence", "the rule" and "the finding" without being told what any of them is:
 
-> Last year we stopped doing free pitches.
->
-> I was nervous about it. […]
->
-> Here are the numbers.
+> - **Pass:** The evidence satisfies the rule, and the finding cites it.
+> - **Fail:** The evidence shows the rule is violated, and the finding cites it.
+> - **Unknown:** The rule applies, but the evidence is missing or inconclusive, for example content behind a login.
+> - **N/A:** The rule doesn't apply to the page, for example a page with no forms.
 >
 > […]
+
+### With the plugin: the internal terms introduced or replaced
+
+Two of the three runs passed the judge's check that a visitor can tell what each thing in the block is, and this is one of them. It opens with what Sitecheck checks, taken from the request, so that "the rule" refers to something the visitor has read. In place of "evidence" and "finding" it names what the visitor will see: the page's HTML and a screenshot.
+
+> **Four possible results for every rule on every page**
 >
-> Revenue was roughly flat year over year. So this isn't a story about growth. It's a story about getting the same result with a lot less wasted effort, and a lot less stress.
+> Sitecheck tests up to 500 pages of your site against 64 rules from WCAG 2.2 AA.
+>
+> - **Pass:** The page meets the rule, and the report shows the HTML and a screenshot of what we checked.
+> - **Fail:** The page breaks the rule, and the report shows the HTML and a screenshot of where.
+> - **Unknown:** The rule applies, but we couldn't see enough to decide, for example because the content is behind a login.
+> - **N/A:** The rule doesn't apply to this page, for example a form rule on a page with no forms.
 >
 > […]
->
-> Has anyone else tried this? I'd like to hear how it went for you.
->
-> #agencylife #webdesign #smallbusiness
 
-### The same LinkedIn post written with the plugin
+Under the block, the agent wrote a note to the user:
 
-The first two sentences give the change and its result, and each paragraph after them adds facts:
-
-> Last year my agency stopped doing free pitches. We offered a paid discovery workshop instead, and in 2025 we won more clients from fewer prospects.
+> **The agent's note**
 >
-> We're a six-person web agency. In 2024 we pitched for 11 projects and won 3. Those pitches took about 120 hours of unpaid work.
->
-> In 2025 we offered prospects a discovery workshop at 8,000 kr. instead of a pitch. Seven took it, and five of them became clients. We did no unpaid pitch work that year.
->
-> […]
+> - **I added a heading and one intro line.** Without them, a visitor wouldn't know what a "rule" is or what gets tested. If the hero already says "500 pages, 64 WCAG 2.2 AA rules," cut the intro line and keep the heading.
+> - […]
 
 ## Install
 
@@ -254,7 +255,7 @@ Each case ran once, so the figures show a direction and will vary between runs. 
 
 The eighth case was added later. It asks for a results section with a table and checks that the table can be read without the text around it. With the plugin the table passed in 2 of 2 runs, and without it in 0 of 2.
 
-The ninth case was added in version 0.2.1. It asks for a short block for a landing page that explains four kinds of result, from definitions written in the product's own vocabulary, such as "the evidence satisfies the rule, and the finding cites it". It checks that a visitor can tell what each thing in the block is. With the plugin the block passed in 2 of 3 runs, and without it in 0 of 3: those three repeated the definitions almost word for word. The plugin run that failed spoke of "the report" to a visitor who had not been told there is one.
+The ninth case was added in version 0.2.1. It is the Sitecheck block shown under [Example](#example), and it checks that a visitor can tell what each thing in the block is. With the plugin the block passed in 2 of 3 runs, and without it in 0 of 3. All three plugin runs speak of "the report" without saying that Sitecheck produces one, and the judge failed one of them for it.
 
 To run the cases yourself, use the eval runner that is part of Claude Code, from a clone of this repository:
 
